@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.voice486.guard"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <permission
+        android:name="org.voice486.guard.permission.CONTROL"
+        android:protectionLevel="signature" />
+
+    <application
+        android:label="486守护"
+        android:allowBackup="false"
+        android:extractNativeLibs="true">
+
+        <service
+            android:name=".GuardService"
+            android:exported="true"
+            android:permission="org.voice486.guard.permission.CONTROL"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="486 voice assistant root guardian" />
+            <intent-filter>
+                <action android:name="org.voice486.guard.action.STATUS" />
+                <action android:name="org.voice486.guard.action.TAKEOVER_ON" />
+                <action android:name="org.voice486.guard.action.TAKEOVER_OFF" />
+                <action android:name="org.voice486.guard.action.STOP" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".GuardCmdActivity"
+            android:exported="true"
+            android:permission="org.voice486.guard.permission.CONTROL"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <receiver
+            android:name=".GuardCmdReceiver"
+            android:exported="true"
+            android:permission="org.voice486.guard.permission.CONTROL">
+            <intent-filter>
+                <action android:name="org.voice486.guard.action.STATUS" />
+                <action android:name="org.voice486.guard.action.TAKEOVER_ON" />
+                <action android:name="org.voice486.guard.action.TAKEOVER_OFF" />
+                <action android:name="org.voice486.guard.action.STOP" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

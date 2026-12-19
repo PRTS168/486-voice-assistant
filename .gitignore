@@ -1,0 +1,33 @@
+logs/
+build/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+# build intermediates
+app/classes/
+app/dexout/
+app/classes.jar
+app/base.apk
+app/withdex.apk
+app/aligned.apk
+app/res.zip
+app/pack.json
+app/AndroidManifest.debug.xml
+app/*.apk
+app/*.idsig
+guardian/classes/
+guardian/dexout/
+guardian/classes.jar
+guardian/base.apk
+guardian/withdex.apk
+guardian/aligned.apk
+guardian/pack.json
+guardian/*.apk
+guardian/*.idsig
+# third-party deps not distributed
+libs/
+jni/
+*.keystore
+*.jks

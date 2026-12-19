@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_service_label">486 屏幕操作</string>
+    <string name="ui_service_desc">读取当前屏幕的界面元素并模拟点击、输入、滚动与系统导航，让 486 可以操作任意应用。可随时在系统无障碍设置中关闭。</string>
+</resources>
